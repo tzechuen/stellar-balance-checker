@@ -1,0 +1,10 @@
+# Bun Configuration for Stellar Balance Checker
+
+# Minify output
+minify = true
+
+# Enable source maps for debugging
+sourcemap = true
+
+# Node compatibility
+compatibilityFlags = ["node"]

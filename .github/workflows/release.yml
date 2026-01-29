@@ -1,0 +1,52 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: 'latest'
+      
+      - name: Install dependencies
+        run: bun install
+      
+      - name: Build for macOS ARM64
+        run: bun run build:exe:macos
+      
+      - name: Build for macOS x64
+        run: bun run build:exe:macos-x64
+      
+      - name: Build for Linux x64
+        run: bun run build:exe:linux
+      
+      - name: Build for Linux ARM64
+        run: bun run build:exe:linux-arm64
+      
+      - name: Build for Windows x64
+        run: bun run build:exe:windows
+      
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: |
+            releases/stellar-balance-checker-macos-arm64
+            releases/stellar-balance-checker-macos-x64
+            releases/stellar-balance-checker-linux-x64
+            releases/stellar-balance-checker-linux-arm64
+            releases/stellar-balance-checker-windows.exe
+          draft: false
+          generate_release_notes: true
+          api_key: ${{ secrets.GITHUB_TOKEN }}
+          title: ${{ github.ref_name }}

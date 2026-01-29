@@ -1,0 +1,48 @@
+{
+  "name": "stellar-balance-checker",
+  "version": "0.0.1",
+  "description": "CLI tool to check usable Stellar account balance",
+  "main": "dist/index.js",
+  "bin": {
+    "stellar-balance-checker": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "build:exe": "bun build --compile --minify ./src/index.ts --outfile ./releases/stellar-balance-checker",
+    "build:exe:dev": "bun build --compile --minify --sourcemap ./src/index.ts --outfile ./releases/stellar-balance-checker",
+    "build:exe:macos": "bun build --compile --minify --target=bun-darwin-arm64 ./src/index.ts --outfile ./releases/stellar-balance-checker-macos-arm64",
+    "build:exe:macos-x64": "bun build --compile --minify --target=bun-darwin-x64 ./src/index.ts --outfile ./releases/stellar-balance-checker-macos-x64",
+    "build:exe:linux": "bun build --compile --minify --target=bun-linux-x64 ./src/index.ts --outfile ./releases/stellar-balance-checker-linux-x64",
+    "build:exe:linux-arm64": "bun build --compile --minify --target=bun-linux-arm64 ./src/index.ts --outfile ./releases/stellar-balance-checker-linux-arm64",
+    "build:exe:windows": "bun build --compile --minify --target=bun-windows-x64 ./src/index.ts --outfile ./releases/stellar-balance-checker-windows.exe",
+    "build:exe:all": "bun run build:exe:macos && bun run build:exe:macos-x64 && bun run build:exe:linux && bun run build:exe:linux-arm64 && bun run build:exe:windows",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "link": "npm link",
+    "unlink": "npm unlink -g stellar-balance-checker"
+  },
+  "keywords": [
+    "stellar",
+    "blockchain",
+    "cli",
+    "balance",
+    "xlm"
+  ],
+  "author": "Ting Tze Chuen",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tzechuen/stellar-balance-checker.git"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^14.1.1",
+    "commander": "^12.0.0",
+    "inquirer": "^9.2.0"
+  },
+  "devDependencies": {
+    "@types/inquirer": "^9.0.0",
+    "@types/node": "^20.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.0.0"
+  }
+}
