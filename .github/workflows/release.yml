@@ -48,5 +48,4 @@ jobs:
             releases/stellar-balance-checker-windows.exe
           draft: false
           generate_release_notes: true
-          api_key: ${{ secrets.GITHUB_TOKEN }}
-          title: ${{ github.ref_name }}
+          token: ${{ secrets.GITHUB_TOKEN }}
